@@ -7,15 +7,64 @@ author_profile: true
 
 {% include base_path %}
 
-<p>Hands-on projects and labs in security monitoring, detection and testing.</p>
+<p class="domain__lead">Projects are grouped by the SOC function they exercise. Each project page opens with the same fact box (scope, data sources, ATT&amp;CK techniques, evidence) and ends with its limitations. The combined technique list is on the <a href="{{ base_path }}/attack-coverage/">ATT&amp;CK coverage</a> page.</p>
+
+{% assign domains = "endpoint|network|tooling" | split: "|" %}
+{% assign domain_titles = "Endpoint detection engineering|Network detection (NIDS)|Security operations tooling" | split: "|" %}
+{% assign domain_leads = "Host telemetry (Sysmon) to Elastic SIEM: write detection rules, test them against simulated attacks, tune false positives.|Network sensor on a mirrored port: see East-West traffic the firewall misses, write and tune signatures, keep the ruleset updated safely.|Tools that support security work rather than detect attacks directly." | split: "|" %}
 
 {% assign projects = site.portfolio | sort: "order" %}
-{% if projects.size == 0 %}
-<div class="card">
-  <h3 class="card__title"><i class="fas fa-fw fa-flask"></i>Coming soon</h3>
-  <p>Detailed write-ups of my projects are being added. Check back shortly.</p>
-</div>
-{% endif %}
-{% for post in projects %}
-  {% include archive-single.html %}
+{% for d in domains %}
+  {% assign items = projects | where: "domain", d %}
+  {% if items.size > 0 %}
+  <section class="domain">
+    <h2 class="domain__title">{{ domain_titles[forloop.index0] }}</h2>
+    <p class="domain__lead">{{ domain_leads[forloop.index0] }}</p>
+    {% for post in items %}
+      {% include archive-single.html %}
+    {% endfor %}
+  </section>
+  {% endif %}
 {% endfor %}
+
+<section class="domain">
+  <h2 class="domain__title" id="supporting-labs">Supporting labs</h2>
+  <p class="domain__lead">Smaller coursework labs. They are listed for completeness and are not full detection projects; the last column says what each one contributes to SOC work.</p>
+  <div class="table-wrap">
+  <table class="coverage">
+    <thead><tr><th>Lab</th><th>What was done</th><th>SOC relevance</th><th>State</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://github.com/h1yv0/QRadar_SIEM" target="_blank" rel="noopener">QRadar SOC lab</a></td>
+        <td>SSH brute force from Kali against an Ubuntu server; threshold rule drafted (&gt;5 failed logins in 2 min from one source IP); short investigation report mapped to T1110.</td>
+        <td>Alert triage and incident write-up</td>
+        <td><span class="status status--partial">Early</span> log ingestion into QRadar not finished</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/h1yv0/Cybersecurity-_SY0701/tree/main/LAB_1_MS17-010" target="_blank" rel="noopener">MS17-010 EternalBlue</a></td>
+        <td>Security+ lab: SMB enumeration, vulnerability check with Nmap NSE, exploitation of an unpatched Windows 7 host with Metasploit, basic post-exploitation.</td>
+        <td>Understand the attacker side and the artifacts it leaves</td>
+        <td><span class="status status--report">Report</span></td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/h1yv0/Cybersecurity-_SY0701/tree/main/LAB_2_pfSense" target="_blank" rel="noopener">pfSense firewall</a></td>
+        <td>Security+ lab: firewall configuration (report in PDF).</td>
+        <td>Network segmentation and firewall logs; reused as the bridge and span port in the Suricata project</td>
+        <td><span class="status status--report">Report</span></td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/h1yv0/Cybersecurity-_SY0701/tree/main/LAB_3_Vulnerability_Management" target="_blank" rel="noopener">Vulnerability management</a></td>
+        <td>Security+ lab: vulnerability management process (report in Word).</td>
+        <td>Asset and vulnerability context for alert prioritisation</td>
+        <td><span class="status status--report">Report</span></td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/h1yv0/OS_Security" target="_blank" rel="noopener">OS security</a></td>
+        <td>Linux DAC and SUID misconfiguration, race condition and buffer overflow labs (SEED Labs material).</td>
+        <td>Privilege escalation behaviour on Linux hosts</td>
+        <td><span class="status status--report">Report</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>

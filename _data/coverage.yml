@@ -1,0 +1,67 @@
+# MITRE ATT&CK (Enterprise) coverage across all projects.
+# Single source of truth for the /attack-coverage/ page and the per-project summaries.
+#
+# status values (see `statuses` below for the meaning shown on the site):
+#   validated | tested | partial | fn | simulated | oos
+# project values must match a key in `projects`.
+
+statuses:
+  validated:
+    label: "Validated"
+    meaning: "Alert fired in the lab and the evidence (screenshot, alert log or test output) is published."
+  tested:
+    label: "Tested"
+    meaning: "Rule run against simulated activity in the lab with positive and negative test cases; results in the project report."
+  partial:
+    label: "Partial"
+    meaning: "Telemetry captured and rule logic written, but no alert validated yet."
+  fn:
+    label: "False negative"
+    meaning: "Tested and the rule missed it. Documented with a proposed fix."
+  simulated:
+    label: "Simulated only"
+    meaning: "Technique executed in the attack chain; no detection built or tested yet."
+  oos:
+    label: "Out of scope"
+    meaning: "The lab does not collect the data source this technique needs."
+
+projects:
+  insider:
+    name: "Insider Threat Detection"
+    url: /portfolio/01-insider-threat-detection/
+  sideload:
+    name: "Sideload Sentinel (T1129)"
+    url: /portfolio/02-sideload-sentinel-t1129/
+  suricata:
+    name: "Suricata IDS/IPS for SMB"
+    url: /portfolio/04-suricata-ids-ips-smb/
+  qradar:
+    name: "QRadar SSH brute-force lab"
+    url: https://github.com/h1yv0/QRadar_SIEM
+
+# tactic_order follows the ATT&CK Enterprise matrix (left to right).
+techniques:
+  - { id: T1595,     name: "Active Scanning",                     tactic: "Reconnaissance",    tactic_id: TA0043, tactic_order: 1,  project: sideload, status: oos,       source: "Network traffic (not collected)" }
+  - { id: T1566.001, name: "Spearphishing Attachment",            tactic: "Initial Access",    tactic_id: TA0001, tactic_order: 3,  project: sideload, status: simulated, source: "-" }
+  - { id: T1059.001, name: "PowerShell",                          tactic: "Execution",         tactic_id: TA0002, tactic_order: 4,  project: insider,  status: tested,    source: "Sysmon EID 1" }
+  - { id: T1129,     name: "Shared Modules",                      tactic: "Execution",         tactic_id: TA0002, tactic_order: 4,  project: sideload, status: validated, source: "Sysmon EID 7, 11" }
+  - { id: T1204.002, name: "User Execution: Malicious File",      tactic: "Execution",         tactic_id: TA0002, tactic_order: 4,  project: sideload, status: simulated, source: "-" }
+  - { id: T1547.001, name: "Registry Run Keys / Startup Folder",  tactic: "Persistence",       tactic_id: TA0003, tactic_order: 5,  project: insider,  status: tested,    source: "Sysmon EID 13" }
+  - { id: T1053.005, name: "Scheduled Task",                      tactic: "Persistence",       tactic_id: TA0003, tactic_order: 5,  project: sideload, status: partial,   source: "Sysmon EID 1" }
+  - { id: T1070.001, name: "Clear Windows Event Logs",            tactic: "Defense Evasion",   tactic_id: TA0005, tactic_order: 7,  project: insider,  status: tested,    source: "Sysmon EID 1" }
+  - { id: T1070.004, name: "File Deletion",                       tactic: "Defense Evasion",   tactic_id: TA0005, tactic_order: 7,  project: insider,  status: tested,    source: "Sysmon EID 1, 23" }
+  - { id: T1218.011, name: "System Binary Proxy Execution: Rundll32", tactic: "Defense Evasion", tactic_id: TA0005, tactic_order: 7, project: sideload, status: fn,      source: "Sysmon EID 7" }
+  - { id: T1110,     name: "Brute Force",                         tactic: "Credential Access", tactic_id: TA0006, tactic_order: 8,  project: qradar,   status: partial,   source: "Linux auth.log" }
+  - { id: T1046,     name: "Network Service Discovery",           tactic: "Discovery",         tactic_id: TA0007, tactic_order: 9,  project: suricata, status: validated, source: "Suricata EVE (alert, flow)" }
+  - { id: T1083,     name: "File and Directory Discovery",        tactic: "Discovery",         tactic_id: TA0007, tactic_order: 9,  project: insider,  status: tested,    source: "Sysmon EID 1" }
+  - { id: T1087.001, name: "Account Discovery: Local Account",    tactic: "Discovery",         tactic_id: TA0007, tactic_order: 9,  project: insider,  status: tested,    source: "Sysmon EID 1" }
+  - { id: T1033,     name: "System Owner/User Discovery",         tactic: "Discovery",         tactic_id: TA0007, tactic_order: 9,  project: sideload, status: simulated, source: "-" }
+  - { id: T1021.002, name: "SMB/Windows Admin Shares",            tactic: "Lateral Movement",  tactic_id: TA0008, tactic_order: 10, project: suricata, status: tested,    source: "Suricata EVE (smb)", note: "Teammate's scenario" }
+  - { id: T1560.001, name: "Archive via Utility",                 tactic: "Collection",        tactic_id: TA0009, tactic_order: 11, project: insider,  status: tested,    source: "Sysmon EID 1, 11" }
+  - { id: T1074.001, name: "Local Data Staging",                  tactic: "Collection",        tactic_id: TA0009, tactic_order: 11, project: insider,  status: tested,    source: "Sysmon EID 11" }
+  - { id: T1071.001, name: "Application Layer Protocol: Web",     tactic: "Command and Control", tactic_id: TA0011, tactic_order: 12, project: insider, status: tested,   source: "Sysmon EID 3" }
+  - { id: T1071.001, name: "Application Layer Protocol: Web",     tactic: "Command and Control", tactic_id: TA0011, tactic_order: 12, project: sideload, status: partial, source: "Sysmon EID 3" }
+  - { id: T1071.004, name: "Application Layer Protocol: DNS",     tactic: "Command and Control", tactic_id: TA0011, tactic_order: 12, project: suricata, status: tested,  source: "Suricata EVE (dns)", note: "Teammate's scenario" }
+  - { id: T1041,     name: "Exfiltration Over C2 Channel",        tactic: "Exfiltration",      tactic_id: TA0010, tactic_order: 13, project: insider,  status: tested,    source: "Sysmon EID 3" }
+  - { id: T1041,     name: "Exfiltration Over C2 Channel",        tactic: "Exfiltration",      tactic_id: TA0010, tactic_order: 13, project: sideload, status: simulated, source: "-" }
+  - { id: T1485,     name: "Data Destruction",                    tactic: "Impact",            tactic_id: TA0040, tactic_order: 14, project: insider,  status: tested,    source: "Sysmon EID 1, 23" }

@@ -422,3 +422,104 @@ code, pre { font-family: $mono; }
 @media (max-width: 600px) {
   .stats { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   SOC portfolio additions: project fact box, ATT&CK coverage, capability map
+   ========================================================================== */
+
+/* ---------- Project fact box ---------- */
+.facts {
+  margin: 0.4rem 0 1.4rem;
+  border: 1px solid var(--global-border-color);
+  border-left: 3px solid var(--c-accent);
+  border-radius: 10px;
+  background: var(--c-surface);
+  padding: 0.8rem 1.1rem;
+  &__list { margin: 0; display: grid; gap: 0.25rem; }
+  &__row {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.8rem;
+    font-size: 0.88rem;
+    dt {
+      font-family: $mono;
+      font-size: 0.76rem;
+      color: var(--c-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 0.15em;
+    }
+    dd { margin: 0; }
+  }
+  &__links {
+    margin: 0.7rem 0 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    .btn { font-size: 0.78rem; padding: 0.3em 0.8em; }
+  }
+}
+@media (max-width: 600px) {
+  .facts__row { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- Status labels (coverage + evidence levels) ---------- */
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  font-family: $mono;
+  font-size: 0.72rem;
+  font-weight: 600;
+  &--validated { color: var(--c-ok); background: var(--c-ok-soft); }
+  &--tested    { color: var(--c-accent); background: var(--c-accent-soft); }
+  &--partial   { color: var(--c-warn); background: var(--c-warn-soft); }
+  &--fn        { color: #dc2626; background: rgba(220, 38, 38, 0.12); }
+  &--simulated { color: var(--c-muted); background: var(--c-surface-2); }
+  &--oos       { color: var(--c-muted); background: transparent; border: 1px dashed var(--global-dark-border-color); }
+}
+html[data-theme="dark"] .status--fn { color: #f87171; background: rgba(248, 113, 113, 0.14); }
+
+/* ---------- Coverage table ---------- */
+.page__content table.coverage {
+  font-size: 0.85rem;
+  td { vertical-align: top; }
+  code { font-size: 0.8rem; }
+}
+.coverage__tactic { font-weight: 600; }
+.coverage__id, .coverage__note { color: var(--c-muted); font-size: 0.78rem; font-family: $mono; }
+
+.legend {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.8rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  li::marker { content: none; }
+  .status { min-width: 8.5rem; text-align: center; margin-right: 0.5rem; }
+}
+
+/* ---------- Domain sections on the Projects page ---------- */
+.domain {
+  margin: 2rem 0 0.4rem;
+  &__title {
+    font-size: 1.15rem !important;
+    margin: 0 0 0.2rem !important;
+  }
+  &__lead { color: var(--c-muted); font-size: 0.92rem; margin: 0 0 0.8rem; }
+}
+.status--report { color: var(--c-ok); background: var(--c-ok-soft); }
+.table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+.archive table.coverage {
+  width: 100%;
+  font-size: 0.85rem;
+  td { vertical-align: top; }
+}
+.card__used {
+  margin: 0.5rem 0 0 !important;
+  font-size: 0.78rem !important;
+  font-family: $mono;
+  a { border-bottom: none !important; }
+}

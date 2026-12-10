@@ -32,6 +32,7 @@ layout: default
               {% if page.status == 'done' %}<span class="badge badge--done">Completed</span>{% elsif page.status == 'wip' %}<span class="badge badge--wip">In progress</span>{% elsif page.status == 'planned' %}<span class="badge badge--plan">Planned</span>{% endif %}
               {% for tool in page.tools %}<span class="chip">{{ tool }}</span>{% endfor %}
             </p>
+            {% include project-facts.html %}
           {% endif %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>

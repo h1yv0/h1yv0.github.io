@@ -1,0 +1,34 @@
+{% comment %}
+  ATT&CK coverage table built from _data/coverage.yml.
+  include.project: optional project key; when set, only that project's rows are shown
+  and the Project column is hidden.
+{% endcomment -%}
+{%- include base_path -%}
+{%- assign cov = site.data.coverage %}
+{%- assign rows = cov.techniques | sort: "tactic_order" %}
+{%- if include.project %}{%- assign rows = rows | where: "project", include.project %}{% endif %}
+<table class="coverage">
+  <thead>
+    <tr>
+      <th>Tactic</th>
+      <th>Technique</th>
+      <th>Data source</th>
+      {% unless include.project %}<th>Project</th>{% endunless %}
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+  {%- for t in rows %}
+    {%- assign p = cov.projects[t.project] %}
+    {%- assign s = cov.statuses[t.status] %}
+    {%- assign tid = t.id | replace: ".", "/" %}
+    <tr>
+      <td><span class="coverage__tactic">{{ t.tactic }}</span> <span class="coverage__id">{{ t.tactic_id }}</span></td>
+      <td><a href="https://attack.mitre.org/techniques/{{ tid }}/" target="_blank" rel="noopener"><code>{{ t.id }}</code></a> {{ t.name }}</td>
+      <td>{{ t.source }}</td>
+      {% unless include.project %}<td>{% if p.url contains "://" %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}<a href="{{ base_path }}{{ p.url }}">{{ p.name }}</a>{% endif %}{% if t.note %} <span class="coverage__note">({{ t.note }})</span>{% endif %}</td>{% endunless %}
+      <td><span class="status status--{{ t.status }}" title="{{ s.meaning }}">{{ s.label }}</span></td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>

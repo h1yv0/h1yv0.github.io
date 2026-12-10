@@ -9,7 +9,11 @@ author_profile: true
 
 CompTIA Security+ (SY0-701) - Academy IPMAC (2026)
 ======
-Security+ program at Academy IPMAC, including **hands-on labs**.
+Security+ program at Academy IPMAC, including **hands-on labs**. Lab reports are in the [Cybersecurity-_SY0701](https://github.com/h1yv0/Cybersecurity-_SY0701) repository:
+
+- **MS17-010 EternalBlue:** SMB enumeration, Nmap NSE vulnerability check, exploitation with Metasploit, basic post-exploitation
+- **pfSense:** firewall configuration (later reused as the bridge and span port in my [Suricata project]({{ site.baseurl }}/portfolio/04-suricata-ids-ips-smb/))
+- **Vulnerability management**
 
 Security Operations Center (SOC) - Cisco Learning & Certifications (2025)
 ======
@@ -23,6 +27,8 @@ Completed the **Security Operations Center (SOC)** course from Cisco Learning & 
 - **UEBA** (user and entity behavior analytics)
 - **EDR** (endpoint detection and response)
 - The **NIST** framework
+
+How this maps to my projects: SIEM and correlation in [Insider Threat Detection]({{ site.baseurl }}/portfolio/01-insider-threat-detection/), EDR-style endpoint telemetry and SOAR in [Sideload Sentinel]({{ site.baseurl }}/portfolio/02-sideload-sentinel-t1129/).
 
 Foundations of Cybersecurity - Coursera (2025)
 ======

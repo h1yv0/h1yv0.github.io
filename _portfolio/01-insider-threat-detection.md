@@ -5,11 +5,19 @@ collection: portfolio
 status: done
 tools: ["Sysmon", "Elastic SIEM", "Elastic Agent", "EQL", "KQL", "MITRE ATT&CK", "PowerShell", "AWS EC2"]
 order: 1
+domain: endpoint
+facts:
+  - { label: "Type", value: "Academic project, 01/2026 - 04/2026" }
+  - { label: "Question", value: "Can a SOC catch a malicious insider who uses only built-in Windows tools?" }
+  - { label: "Telemetry", value: "Sysmon EID 1, 3, 11, 13, 23 via Elastic Agent (Fleet)" }
+  - { label: "Detection", value: "6 EQL rules (one per phase), 6 KQL hunts, 1 kill-chain correlation rule" }
+  - { label: "ATT&CK", value: "11 techniques across 8 tactics ([see table](#attck-coverage-of-this-project))" }
+  - { label: "Evidence level", value: "Rules tested in the lab with positive and negative cases; results in the report" }
+links:
+  - { label: "Repository", url: "https://github.com/h1yv0/Insider-PowerShell-Detection" }
+  - { label: "Report (PDF, Vietnamese)", url: "https://github.com/h1yv0/Insider-PowerShell-Detection/blob/main/bao-cao-phat-hien-insider-threat.pdf" }
+  - { label: "Slides (PDF)", url: "https://github.com/h1yv0/Insider-PowerShell-Detection/blob/main/slide-insider-threat.pdf" }
 ---
-
-**Academic project · 01/2026 - 04/2026 · Blue Team / Detection Engineering**
-
-[GitHub repository](https://github.com/huyvo13032005/Insider-PowerShell-Detection) · [Full report (PDF, Vietnamese)](https://github.com/huyvo13032005/Insider-PowerShell-Detection/blob/main/bao-cao-phat-hien-insider-threat.pdf) · [Slides (PDF)](https://github.com/huyvo13032005/Insider-PowerShell-Detection/blob/main/slide-insider-threat.pdf)
 
 ## Overview
 
@@ -137,3 +145,7 @@ Design decisions:
 - SOAR automation for response
 - DNS monitoring with Sysmon EID 22 to catch DNS-based exfiltration
 - Asset-criticality scoring to prioritise alerts
+
+## ATT&CK coverage of this project
+
+{% include coverage-table.html project="insider" %}
