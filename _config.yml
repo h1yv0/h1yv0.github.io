@@ -12,9 +12,8 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Võ Quốc Huy"
 title_separator          : "-"
 name                     : &name "Võ Quốc Huy"
-description              : &description "Portfolio of Vo Quoc Huy - Information Security student aiming to become a SOC Analyst (SIEM, IDS/IPS, MITRE ATT&CK, malware analysis)"
-url                      : https://h1yv0.github.io # Change this if your repo is not named "huyvo13032005.github.io"
-                                                           # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
+description              : &description "Portfolio of Vo Quoc Huy - Information Security student aiming to become a SOC Analyst: endpoint and network detection engineering (Elastic SIEM, Sysmon, Suricata) mapped to MITRE ATT&CK"
+url                      : https://h1yv0.github.io
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "h1yv0/h1yv0.github.io"
 
@@ -26,7 +25,7 @@ author:
   avatar           : "profile.png"
   name             : "Võ Quốc Huy"
   pronouns         : # example: "she/her"  
-  bio              : "Information Security student | Aspiring SOC Analyst"
+  bio              : "Information Security student | Aspiring SOC Analyst | Detection engineering on Elastic SIEM and Suricata"
   location         : "Vietnam"
   employer         : "Posts and Telecommunications Institute of Technology (PTIT)"
   uri              : # URL

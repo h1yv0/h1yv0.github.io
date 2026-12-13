@@ -1,8 +1,10 @@
 # Order of the links in the site header.
 main:
- 
   - title: "Projects"
     url: /portfolio/
+
+  - title: "ATT&CK Coverage"
+    url: /attack-coverage/
 
   - title: "Certifications"
     url: /certifications/

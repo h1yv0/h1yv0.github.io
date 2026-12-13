@@ -1,0 +1,24 @@
+{% comment %}
+  Fact box shown at the top of every portfolio page.
+  Front matter:
+    facts:
+      - { label: "Type", value: "Personal project" }
+    links:
+      - { label: "Repository", url: "https://github.com/..." }
+{% endcomment %}
+{% if page.facts or page.links %}
+<div class="facts">
+  {% if page.facts %}
+  <dl class="facts__list">
+    {% for f in page.facts %}
+    <div class="facts__row"><dt>{{ f.label }}</dt><dd>{{ f.value | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  {% if page.links %}
+  <p class="facts__links">
+    {% for l in page.links %}<a class="btn btn--inverse btn--small" href="{{ l.url }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-arrow-up-right-from-square"></i> {{ l.label }}</a>{% endfor %}
+  </p>
+  {% endif %}
+</div>
+{% endif %}

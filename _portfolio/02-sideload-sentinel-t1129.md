@@ -5,11 +5,20 @@ collection: portfolio
 status: done
 tools: ["Sysmon", "Elastic Security", "Atomic Red Team", "Sigma", "KQL", "EQL", "MITRE ATT&CK", "Python", "SOAR"]
 order: 2
+domain: endpoint
+facts:
+  - { label: "Type", value: "Personal project, 08/2026 - 10/2026" }
+  - { label: "Question", value: "How do you detect code running inside a trusted process through a sideloaded DLL, and where does that detection fail?" }
+  - { label: "Telemetry", value: "Sysmon EID 7 (image load) correlated with EID 11 (file create), Elastic Security" }
+  - { label: "Detection", value: "KQL rules (DLL load and DLL write in user-writable paths), Sigma equivalent, EQL file-create to image-load sequence" }
+  - { label: "ATT&CK", value: "1 technique validated, 1 false negative, 2 partial, 5 simulated or out of scope ([see table](#attck-coverage-of-this-project))" }
+  - { label: "Evidence level", value: "Real Elastic alert (risk 47) with screenshots; SOAR tested in the lab" }
+links:
+  - { label: "Repository", url: "https://github.com/h1yv0/sideload-sentinel" }
+  - { label: "Detection rules", url: "https://github.com/h1yv0/sideload-sentinel/tree/main/detection-rules" }
+  - { label: "SOAR scripts", url: "https://github.com/h1yv0/sideload-sentinel/tree/main/soar" }
+  - { label: "ATT&CK Navigator layer", url: "https://github.com/h1yv0/sideload-sentinel/blob/main/mitre-navigator/layer.json" }
 ---
-
-**Personal project · 08/2026 - 10/2026 · Detection Engineering lab (Windows endpoint)**
-
-[GitHub repository](https://github.com/huyvo13032005/sideload-sentinel) · [Detection rules](https://github.com/huyvo13032005/sideload-sentinel/tree/main/detection-rules) · [SOAR scripts](https://github.com/huyvo13032005/sideload-sentinel/tree/main/soar) · [ATT&CK Navigator layer](https://github.com/huyvo13032005/sideload-sentinel/blob/main/mitre-navigator/layer.json)
 
 ## Overview
 
@@ -165,3 +174,7 @@ Stating these plainly is part of the point of a detection project:
 - Quantify false positives with a legitimate-software baseline
 - Implement the parent-process and recency checks
 - Production-grade SOAR: real VirusTotal key, auto-containment, case management
+
+## ATT&CK coverage of this project
+
+{% include coverage-table.html project="sideload" %}
